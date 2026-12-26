@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>看護師国試 はじめの一歩 ことば帳</title>
+<meta name="claude:search" content="病気、重要語、英語の略称を、五十音とアルファベットで引ける日本語のことば帳。">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="gamba.css"></head><body>
+<div class="units"><div class="unit-card"><div class="unit-header"><h2>ことば帳</h2></div><div class="unit-body"><p>言葉を押すと、説明が出ます。英語の略称は、元の英語とカタカナの読み方もわかります。</p>
+<input id="wq" type="search" placeholder="言葉・ひらがな・英語でさがす" aria-label="ことばをさがす"><div class="btn-row" id="wk"></div><p id="wn" aria-live="polite"></p><div id="wl"></div><p class="mt-credit">音声：VOICEVOX:四国めたん</p></div></div></div>
+<script>window.GMB={"title": "📖 ことば帳", "sub": "看護師国試 はじめの一歩", "units": [["①細胞・感染・体液", "ch01.html", false], ["②血液・免疫", "ch02.html", false], ["③循環器", "ch03.html", false], ["④呼吸器", "ch04.html", false], ["⑤消化器", "ch05.html", false], ["⑥内分泌・代謝", "ch06.html", false], ["⑦運動器・腎泌尿器・生殖器", "ch07.html", false], ["⑧脳・神経・感覚器", "ch08.html", false], ["⑨がんの看護", "ch09.html", false], ["⑩症状と看護", "ch10.html", false], ["⑪薬理学", "ch11.html", false], ["⑫基礎看護学① 考え方・安全・観察", "ch12.html", false], ["⑬基礎看護学② 生活と診療の援助", "ch13.html", false], ["⑭老年看護学", "ch14.html", false], ["⑮小児看護学", "ch15.html", false], ["⑯母性看護学", "ch16.html", false], ["⑰精神看護学", "ch17.html", false], ["⑱地域・在宅看護論", "ch18.html", false], ["⑲看護の統合と実践", "ch19.html", false], ["⑳保健統計", "ch20.html", false], ["㉑関係法規・社会保障", "ch21.html", false]], "links": [["📊 目次", "index.html"], ["📖 ことば帳", "words.html"], ["🏁 まとめテスト", "test.html"]]}</script><script src="yomi.js"></script><script src="voice/index.js"></script><script src="voice.js"></script><script src="glos.js"></script><script src="gamba.js"></script><script src="pop.js"></script>
+<script>(function(){const {G,KIND,open}=GP,q=document.getElementById('wq'),l=document.getElementById('wl'),k=document.getElementById('wk');let kind='';
+const S=G.map((g,i)=>[i,g]).sort((a,b)=>{const x=a[1][0]==='A',y=b[1][0]==='A';return x!==y?x-y:(x?a[1][1].localeCompare(b[1][1]):a[1][2].localeCompare(b[1][2],'ja'))});
+const N=s=>s.toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+function draw(){const v=N(q.value.trim());l.innerHTML='';let n=0,last='';S.forEach(([i,g])=>{if(kind&&g[0]!==kind||v&&!N(g.slice(1,5).join(' ')).includes(v))return;n++;
+  const h=g[0]==='A'?'英語の略':g[2][0];if(h!==last){last=h;const e=document.createElement('h3');e.textContent=h;l.append(e)}
+  const b=document.createElement('button');b.type='button';b.className='wb '+g[0];b.textContent=g[1];b.onclick=()=>open(i,b);l.append(b)});document.getElementById('wn').textContent=n?n+'語あります。':'見つかりませんでした。短い言葉でさがしてみましょう。'}
+[['','全部'],...Object.entries(KIND)].forEach(([a,t])=>{const b=document.createElement('button');b.type='button';b.className='sample-btn';b.textContent=t;b.setAttribute('aria-pressed',!a);b.onclick=()=>{kind=a;[...k.children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};k.append(b)});
+q.oninput=draw;draw()})()</script></body></html>

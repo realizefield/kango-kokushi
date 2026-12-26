@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>看護師国試 はじめの一歩 まとめテスト</title>
+<meta name="claude:search" content="看護師国家試験の基礎を4択で確かめるテスト。章と問題数を選び、まちがえた問題だけやり直せます。">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="gamba.css"><style>#pickch button[aria-pressed=true]{background:#d6273a!important;color:#fff!important}</style></head><body>
+<canvas id="confetti-canvas"></canvas><div class="units"><div class="unit-card"><div class="unit-header"><h2>まとめテスト</h2></div><div class="unit-body">
+<p>章を選ぶと、問題と選択肢の順番が毎回変わります。</p><div class="btn-row" id="pickch"></div><div id="quiz" style="margin-top:18px"></div></div></div></div>
+<script src="quiz.js"></script><script src="questions.js"></script>
+<script>
+const NAMES=["細胞・感染・体液", "血液・免疫", "循環器", "呼吸器", "消化器", "内分泌・代謝", "運動器・腎泌尿器・生殖器", "脳・神経・感覚器", "がんの看護", "症状と看護", "薬理学", "基礎看護学① 考え方・安全・観察", "基礎看護学② 生活と診療の援助", "老年看護学", "小児看護学", "母性看護学", "精神看護学", "地域・在宅看護論", "看護の統合と実践", "保健統計", "関係法規・社会保障"];
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const box=document.getElementById('quiz'),pick=document.getElementById('pickch');
+function start(list){
+  let left=list.length,ok=0;const miss=[];box.innerHTML='';
+  list.forEach((q,n)=>{const b=mk('div','q-block');b.appendChild(mk('h4','',`Q${n+1}. ${q[3]}`));
+    const l=mk('div','choice-list'),s=mk('div','msample'),opts=mix(q.slice(4,8));
+    opts.forEach((o,i)=>{const c=mk('button','choice-btn','アイウエ'[i]+'：'+o);c.type='button';c.onclick=()=>{
+      [...l.children].forEach((x,k)=>{x.disabled=true;if(opts[k]===q[4])x.classList.add('correct')});
+      const good=o===q[4];if(good)ok++;else{c.classList.add('wrong');miss.push(q)}
+      s.append(good?'✅ 正解！ ':'❌ 正解は「'+q[4]+'」。 ',q[8]+' ');
+      const a=mk('a','','▶ '+q[2]+'を復習');a.href='ch'+String(q[0]).padStart(2,'0')+'.html#card_mt'+q[1];s.appendChild(a);s.classList.add('show');
+      if(--left===0)finish(list.length,ok,miss)};l.appendChild(c)});
+    b.append(l,s);box.appendChild(b)})}
+function finish(n,ok,miss){const r=mk('div','pass-banner show',`${n}問中 ${ok}問 正解！ `+(ok===n?'満点です🎉':'まちがえた問題は、伸びるところです。'));box.appendChild(r);
+  if(ok===n)fireConfetti();
+  if(miss.length){const b=mk('button','check-btn',`↻ まちがえた${miss.length}問をもう一度`);b.type='button';b.style.marginTop='12px';b.onclick=()=>{start(mix(miss));box.scrollIntoView()};box.appendChild(b)}
+  r.scrollIntoView({block:'center'})}
+function choose(c){[...pick.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===c));
+  start(mix(window.POOL.filter(q=>!c||q[0]===c)).slice(0,c?99:20))}
+['全部の章から20問',...NAMES].forEach((t,i)=>{const b=mk('button','sample-btn',i?i+' '+t:t);b.type='button';b.onclick=()=>{choose(i)};pick.appendChild(b)});
+const fromHash=()=>{const m=location.hash.match(/^#c(\d+)$/);choose(m&&+m[1]<=NAMES.length?+m[1]:0)};
+addEventListener('hashchange',fromHash);fromHash();
+</script><script>window.GMB={"title": "🏁 まとめテスト", "sub": "看護師国試 はじめの一歩", "units": [["①細胞・感染・体液", "ch01.html", false], ["②血液・免疫", "ch02.html", false], ["③循環器", "ch03.html", false], ["④呼吸器", "ch04.html", false], ["⑤消化器", "ch05.html", false], ["⑥内分泌・代謝", "ch06.html", false], ["⑦運動器・腎泌尿器・生殖器", "ch07.html", false], ["⑧脳・神経・感覚器", "ch08.html", false], ["⑨がんの看護", "ch09.html", false], ["⑩症状と看護", "ch10.html", false], ["⑪薬理学", "ch11.html", false], ["⑫基礎看護学① 考え方・安全・観察", "ch12.html", false], ["⑬基礎看護学② 生活と診療の援助", "ch13.html", false], ["⑭老年看護学", "ch14.html", false], ["⑮小児看護学", "ch15.html", false], ["⑯母性看護学", "ch16.html", false], ["⑰精神看護学", "ch17.html", false], ["⑱地域・在宅看護論", "ch18.html", false], ["⑲看護の統合と実践", "ch19.html", false], ["⑳保健統計", "ch20.html", false], ["㉑関係法規・社会保障", "ch21.html", false]], "links": [["📊 目次", "index.html"], ["📖 ことば帳", "words.html"], ["🏁 まとめテスト", "test.html"]]}</script><script src="yomi.js"></script><script src="voice/index.js"></script><script src="voice.js"></script><script src="gamba.js"></script></body></html>

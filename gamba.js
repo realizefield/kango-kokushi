@@ -67,7 +67,7 @@ function blocks(u){ // 解説する文のある場所（問題・表・図の説
 function lines(e){const c=e.cloneNode(true);$('br',c).forEach(b=>b.replaceWith('\n'));$('table,button,svg,script,style,.label',c).forEach(x=>x.remove());$('p,li,div,h3,h4',c).forEach(x=>x.append('\n'));
   return c.textContent.split('\n').flatMap(l=>l.split(/(?<=。)/)).map(clean).map(l=>l.replace(/^[・•\-]\s*/,'')).filter(l=>l.length>3&&!/^【[^】]*】$/.test(l)&&!CIRC.test(l))}
 const allTerms=[...new Set($('.gm-rs').filter(e=>!inKp(e)).map(e=>clean(e.textContent)))].filter(t=>t.length>=2&&t.length<=14&&!/^[0-9０-９.,％%～〜]+$/.test(t));
-const termsIn=t=>allTerms.filter(k=>k!=='あり'&&t.includes(k)).filter((k,i,a)=>!a.some(o=>o!==k&&o.includes(k)));
+const termsIn=t=>allTerms.filter(k=>!['全部','学校','病院','もとになる法律','3年','市町村の人','1割','市町村の人々','あり','わかる','出す','小さい','ふえ','動き','言葉','むずかしい','低く|黒く','白く','吸う','速く','低い','毎日','折れ','つまり','ぬけ','呼吸','管理者','自分','本人'].includes(k)&&t.includes(k)).filter((k,i,a)=>!a.some(o=>o!==k&&o.includes(k)));
 const ALL=UNITEL.flatMap(u=>blocks(u).flatMap(lines));
 const meaning=k=>{const gm=window.GLOS_M&&GLOS_M(k);if(gm)return gm;const d=ALL.find(l=>l.includes(k)&&/といい|といいます|という|とは|のこと|……/.test(l))||ALL.find(l=>l.includes(k))||'';return d.length>70?d.slice(0,68)+'…':d};
 const uname=u=>clean((u.querySelector('.unit-header h2,.unit-title')||{textContent:''}).textContent.replace(/^\s*\d+/,''));

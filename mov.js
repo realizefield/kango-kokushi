@@ -26,19 +26,22 @@ function line(){
   let bad=false;const mute=()=>{if(bad||me!==run)return;bad=true;waiting=false;quiet=true;timer=setTimeout(next,Math.max(1500,plain(x.t).length*150/rate))};
   quiet=false;if(!voice)return mute();
   waiting=true;A.onplaying=()=>{if(me===run)waiting=false};A.onended=next;A.onerror=mute;
-  A.src='data:audio/mpeg;base64,'+voice[i];A.defaultPlaybackRate=A.playbackRate=rate;const p=A.play();if(p&&p.catch)p.catch(mute)}
+  A.src=/^blob:/.test(voice[i])?voice[i]:'data:audio/mpeg;base64,'+voice[i];A.defaultPlaybackRate=A.playbackRate=rate;const p=A.play();if(p&&p.catch)p.catch(mute)}
 function play(){if(end())i=0;on=true;line()}
 function go(d){const was=on;stop();i=Math.max(0,Math.min(M.lines.length-1,i+d));at=0;if(was)play();else render()}
 let last=0;function tick(now){if(!ov.classList.contains('on'))return;requestAnimationFrame(tick);const dt=(now-last)/1000;if(dt<.03)return;last=now;
   if(!M||!on||end()||calm||waiting)return;at=!quiet&&!A.paused&&!A.ended?Math.max(at,A.currentTime):at+Math.min(dt,.2)*rate;paint()}
-function close(){stop();M=null;ov.classList.remove('on');document.body.style.overflow='';if(from)from.focus()}
+function close(){stop();if(M&&M.vk&&voice)voice.forEach(u=>URL.revokeObjectURL(u));M=null;ov.classList.remove('on');document.body.style.overflow='';if(from)from.focus()}
 async function open(b){
   from=b;const name=b.dataset.mov;if(window.VO)VO.stop();if(window.speechSynthesis)speechSynthesis.cancel();
   A.src=SIL;const p=A.play();if(p&&p.catch)p.catch(()=>{}); // スマホでは、押したときに音の準備をする
   b.disabled=true;
   try{if(!window.MOV||!MOV[name])await load('mov-'+name+'.js')}catch(e){b.disabled=false;b.querySelector('small').textContent='読みこめませんでした。もう一度押してください';return}
-  try{if(!window.MOVA||!MOVA[name])await load('mov/'+name+'.js')}catch(e){}
-  b.disabled=false;M=MOV[name];voice=window.MOVA&&MOVA[name];i=0;q('.mov-top b').textContent=M.title;
+  // vk のある解説は、声を voice/ から取る（もっとくわしく）
+  const vk=MOV[name].vk;voice=null;
+  if(vk)try{voice=await Promise.all(vk.map(VO.src))}catch(e){}
+  else{try{if(!window.MOVA||!MOVA[name])await load('mov/'+name+'.js')}catch(e){}voice=window.MOVA&&MOVA[name]}
+  b.disabled=false;M=MOV[name];i=0;q('.mov-top b').textContent=M.title;
   q('.mov-sum').innerHTML='<h3>📋 まとめ</h3><table>'+M.sum.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')+'</table>';
   ov.classList.add('on');document.body.style.overflow='hidden';ov.scrollTop=0;play();q('[data-v=play]').focus();last=performance.now();requestAnimationFrame(tick)}
 btns.forEach(b=>b.addEventListener('click',()=>open(b)));
